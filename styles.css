@@ -1,1136 +1,222 @@
-/* Estilos globales - MODO OSCURO */
 * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
 }
 
 body {
-    font-family: 'Segoe UI', Arial, sans-serif;
-    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
-    color: #e0e0e0;
-    line-height: 1.6;
-    padding: 20px;
-    max-width: 600px;
-    margin: 0 auto;
-    min-height: 100vh;
+  font-family: system-ui, -apple-system, sans-serif;
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: linear-gradient(135deg, #eef2ff 0%, #f0fdf4 50%, #fff7ed 100%);
+  color: #0f172a;
+}
+
+.card {
+  background: #ffffff;
+  padding: 26px 22px;
+  border-radius: 20px;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  box-shadow: 0 20px 45px rgba(37, 99, 235, 0.1);
+  text-align: center;
+  display: grid;
+  gap: 12px;
+  width: 100%;
+  max-width: 680px;
+}
+
+.card::before {
+  content: "Listas en tu Drive";
+  justify-self: center;
+  font-size: 12px;
+  font-weight: 600;
+  color: #0f766e;
+  background: #ccfbf1;
+  padding: 5px 12px;
+  border-radius: 999px;
+}
+
+.card h1 {
+  margin: 0;
+  font-size: 30px;
+  letter-spacing: -0.02em;
+  background: linear-gradient(90deg, #2563eb, #0d9488);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.subtitulo,
+#mensaje-bienvenida {
+  margin: 0;
+  color: #475569;
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+#estado-auth {
+  margin: 0;
+  min-height: 18px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #0f766e;
+}
+
+#btn-google {
+  justify-self: center;
+  padding: 12px 20px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #0f172a;
+  background: #ffffff;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 12px;
+  cursor: pointer;
 }
 
-/* Header */
-header {
-    text-align: center;
-    margin-bottom: 30px;
-    padding: 25px;
-    background: rgba(255, 255, 255, 0.05);
-    border-radius: 16px;
-    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
-    backdrop-filter: blur(10px);
-    border: 1px solid rgba(255, 255, 255, 0.1);
+#panel-listas {
+  margin-top: 6px;
+  text-align: left;
+  display: grid;
+  gap: 10px;
 }
 
-header h1 {
-    color: #FF6B35;
-    font-size: 2.5rem;
-    margin-bottom: 8px;
-    text-shadow: 0 0 20px rgba(255, 107, 53, 0.3);
+.barra-estado {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  color: #475569;
+  padding: 6px 10px;
+  background: #f8fafc;
+  border-radius: 8px;
+  border: 1px solid #e2e8f0;
 }
 
-header p {
-    color: #8892b0;
-    font-size: 1.1rem;
-}
-
-/* ========================================= */
-/* NUEVO: SELECTOR DE LISTAS COLABORATIVAS */
-/* ========================================= */
-.selector-listas {
-    background: rgba(255, 255, 255, 0.05);
-    padding: 15px;
-    border-radius: 10px;
-    margin-bottom: 20px;
-    border: 1px solid rgba(255, 255, 255, 0.1);
-}
-
-.lista-activa {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
-
-#nombreListaActiva {
-    color: #64ffda;
-    margin: 0;
-    font-size: 1.2rem;
-}
-
-#btnGestionListas {
-    background: rgba(255, 107, 53, 0.2);
-    border: 1px solid #FF6B35;
-    color: #FF6B35;
-    padding: 8px 15px;
-    border-radius: 8px;
-    cursor: pointer;
-    transition: all 0.3s ease;
-    font-size: 0.9rem;
-}
-
-#btnGestionListas:hover {
-    background: rgba(255, 107, 53, 0.3);
-    transform: scale(1.05);
-}
-
-/* ========================================= */
-/* NUEVO: MODAL GESTIÓN DE LISTAS */
-/* ========================================= */
-.modal-listas {
-    display: none;
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: rgba(26, 26, 46, 0.95);
-    backdrop-filter: blur(10px);
-    z-index: 1000;
-    align-items: center;
-    justify-content: center;
-}
-
-.modal-contenido {
-    background: rgba(255, 255, 255, 0.05);
-    border-radius: 16px;
-    padding: 25px;
-    width: 90%;
-    max-width: 500px;
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    max-height: 80vh;
-    overflow-y: auto;
-}
-
-.modal-contenido h3 {
-    color: #64ffda;
-    text-align: center;
-    margin-bottom: 20px;
-    font-size: 1.4rem;
-}
-
-.lista-listas {
-    margin-bottom: 20px;
-    max-height: 200px;
-    overflow-y: auto;
-}
-
-.item-lista {
-    background: rgba(255, 255, 255, 0.08);
-    padding: 12px;
-    margin-bottom: 8px;
-    border-radius: 8px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    cursor: pointer;
-    transition: all 0.3s ease;
-}
-
-.item-lista:hover {
-    background: rgba(255, 255, 255, 0.12);
-    transform: translateX(5px);
-}
-
-.item-lista.activa {
-    border-left: 4px solid #64ffda;
-    background: rgba(100, 255, 218, 0.1);
-}
-
-.crear-lista {
-    display: flex;
-    gap: 10px;
-    margin-top: 20px;
-}
-
-#inputNuevaLista {
-    flex: 1;
-    padding: 12px;
-    background: rgba(255, 255, 255, 0.08);
-    border: 2px solid #233554;
-    border-radius: 8px;
-    color: #e0e0e0;
-    font-size: 1rem;
-}
-
-#inputNuevaLista:focus {
-    outline: none;
-    border-color: #64ffda;
-    box-shadow: 0 0 10px rgba(100, 255, 218, 0.2);
-}
-
-#btnCrearLista {
-    background: linear-gradient(135deg, #64ffda 0%, #00b894 100%);
-    border: none;
-    color: #1a1a2e;
-    padding: 12px 15px;
-    border-radius: 8px;
-    cursor: pointer;
-    font-weight: bold;
-    transition: all 0.3s ease;
-}
-
-#btnCrearLista:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 5px 15px rgba(100, 255, 218, 0.4);
-}
-
-.btn-cerrar-modal {
-    width: 100%;
-    padding: 12px;
-    background: rgba(255, 107, 53, 0.2);
-    border: 1px solid #FF6B35;
-    color: #FF6B35;
-    border-radius: 8px;
-    cursor: pointer;
-    margin-top: 15px;
-    transition: all 0.3s ease;
-}
-
-.btn-cerrar-modal:hover {
-    background: rgba(255, 107, 53, 0.3);
-}
-
-/* Sección agregar items */
-.agregar-item {
-    display: flex;
-    gap: 10px;
-    margin-bottom: 25px;
-}
-
-#nuevoItem {
-    flex: 1;
-    padding: 15px;
-    background: rgba(255, 255, 255, 0.08);
-    border: 2px solid #233554;
-    border-radius: 10px;
-    font-size: 1rem;
-    color: #e0e0e0;
-    transition: all 0.3s ease;
-}
-
-#nuevoItem::placeholder {
-    color: #8892b0;
-}
-
-#nuevoItem:focus {
-    outline: none;
-    border-color: #64ffda;
-    box-shadow: 0 0 15px rgba(100, 255, 218, 0.2);
-}
-
-#btnAgregar {
-    padding: 15px 20px;
-    background: linear-gradient(135deg, #64ffda 0%, #00b894 100%);
-    color: #1a1a2e;
-    border: none;
-    border-radius: 10px;
-    cursor: pointer;
-    font-size: 1rem;
-    font-weight: bold;
-    transition: all 0.3s ease;
-}
-
-#btnAgregar:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 5px 15px rgba(100, 255, 218, 0.4);
-}
-
-/* Lista de items */
-.lista-items {
-    background: rgba(255, 255, 255, 0.05);
-    border-radius: 16px;
-    padding: 25px;
-    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
-    backdrop-filter: blur(10px);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-}
-
-.lista-items h2 {
-    color: #64ffda;
-    margin-bottom: 20px;
-    font-size: 1.4rem;
-}
-
-#listaContainer {
-    list-style: none;
-}
-
-.item {
-    padding: 15px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    transition: background 0.3s ease;
-}
-
-.item:hover {
-    background: rgba(255, 255, 255, 0.05);
-    border-radius: 8px;
-}
-
-.item:last-child {
-    border-bottom: none;
-}
-
-/* Footer */
-footer {
-    text-align: center;
-    margin-top: 30px;
-    padding: 20px;
-    color: #8892b0;
-    font-size: 0.9rem;
-}
-
-/* Responsive - Móviles */
-@media (max-width: 480px) {
-    body {
-        padding: 15px;
-    }
-    
-    .agregar-item {
-        flex-direction: column;
-    }
-    
-    header h1 {
-        font-size: 2rem;
-    }
-    
-    #btnAgregar {
-        padding: 12px;
-    }
-}
-
-/* ESTILOS MEJORADOS - Agrega esto al final de tu CSS */
-
-/* Controles de items */
-.controles-item {
-    display: flex;
-    gap: 8px;
-    margin-left: auto;
-}
-
-.btn-completar, .btn-eliminar {
-    background: none;
-    border: none;
-    cursor: pointer;
-    font-size: 1.1rem;
-    padding: 5px;
-    border-radius: 5px;
-    transition: all 0.3s ease;
-}
-
-.btn-completar:hover {
-    background: rgba(100, 255, 218, 0.2);
-    transform: scale(1.1);
-}
-
-.btn-eliminar:hover {
-    background: rgba(255, 107, 53, 0.2);
-    transform: scale(1.1);
-}
-
-/* Texto tachado cuando se completa */
-.completado {
-    text-decoration: line-through;
-    opacity: 0.6;
-    color: #64ffda;
-}
-
-/* Mejorar los items */
-.item {
-    padding: 15px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    transition: all 0.3s ease;
-    border-radius: 8px;
-}
-
-.item:hover {
-    background: rgba(255, 255, 255, 0.05);
-    transform: translateX(5px);
-}
-
-/* Animación cuando se agrega un item */
-@keyframes aparecer {
-    from {
-        opacity: 0;
-        transform: translateY(-10px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-.item {
-    animation: aparecer 0.3s ease;
-}
-
-/* Contador en el título */
-.lista-items h2 {
-    color: #64ffda;
-    margin-bottom: 20px;
-    font-size: 1.4rem;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-}
-
-.lista-items h2::after {
-    content: "📝";
-    font-size: 1rem;
-    opacity: 0.7;
-    transition: transform 0.3s ease;
-}
-
-.lista-items h2:hover::after {
-    transform: rotate(15deg) scale(1.1);
-}
-
-/* Agrega esto al CSS - Input de costo en los items */
-.input-costo-item {
-    width: 80px;
-    padding: 5px 8px;
-    background: rgba(255, 255, 255, 0.1);
-    border: 1px solid #233554;
-    border-radius: 6px;
-    font-size: 0.8rem;
-    color: #64ffda;
-    text-align: center;
-    margin-left: 10px;
-}
-
-.input-costo-item::placeholder {
-    color: #8892b0;
-}
-
-.input-costo-item:focus {
-    outline: none;
-    border-color: #64ffda;
-    box-shadow: 0 0 8px rgba(100, 255, 218, 0.3);
-}
-
-.costo-display {
-    color: #64ffda;
-    font-weight: bold;
-    background: rgba(100, 255, 218, 0.1);
-    padding: 2px 8px;
-    border-radius: 12px;
-    margin-left: 8px;
-    font-size: 0.9rem;
-}
-
-.btn-agregar-costo {
-    background: rgba(255, 107, 53, 0.2);
-    border: 1px solid #FF6B35;
-    color: #FF6B35;
-    padding: 4px 8px;
-    border-radius: 6px;
-    cursor: pointer;
-    font-size: 0.8rem;
-    margin-left: 8px;
-    transition: all 0.3s ease;
-}
-
-.btn-agregar-costo:hover {
-    background: rgba(255, 107, 53, 0.3);
-    transform: scale(1.05);
-}
-
-/* FIX para alinear todos los botones */
-.controles-item {
-    display: flex;
-    gap: 8px;
-    margin-left: auto;
-    align-items: center; /* ¡ESTA LÍNEA ES CLAVE! */
-}
+#total-estimado {
+  font-weight: 700;
+  color: #0f172a;
+}
 
-/* Botón de costo - VERSIÓN ALINEADA */
-.btn-agregar-costo {
-    background: rgba(255, 215, 0, 0.2);
-    border: 1px solid #FFD700;
-    color: #FFD700;
-    padding: 4px 6px;
-    border-radius: 4px;
-    cursor: pointer;
-    font-size: 0.7rem;
-    margin-left: 5px;
-    transition: all 0.3s ease;
-    font-weight: bold;
-    height: 28px; /* Misma altura que los otros botones */
-    display: flex;
-    align-items: center;
-    justify-content: center;
+.tabla-excel {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  border: 1px solid #cbd5e1;
 }
 
-.btn-agregar-costo:hover {
-    background: rgba(255, 215, 0, 0.3);
-    transform: scale(1.05);
-    box-shadow: 0 0 8px rgba(255, 215, 0, 0.4);
+.tabla-excel thead th {
+  background: #3b6fd8;
+  color: #ffffff;
+  font-weight: 600;
+  padding: 7px 8px;
+  border: 1px solid #2f5bb5;
+  text-align: left;
+  white-space: nowrap;
 }
 
-/* Asegurar que todos los botones tengan misma altura */
-.btn-completar, .btn-eliminar {
-    background: none;
-    border: none;
-    cursor: pointer;
-    font-size: 1.1rem;
-    padding: 6px;
-    border-radius: 5px;
-    transition: all 0.3s ease;
-    height: 28px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+.tabla-excel tbody td {
+  padding: 6px 8px;
+  border: 1px solid #cbd5e1;
+  vertical-align: middle;
 }
 
-/* ===== ESTILOS PARA LOGIN ===== */
-
-/* Botón toggle login */
-.btn-login-toggle {
-    position: fixed;
-    top: 20px;
-    right: 20px;
-    background: rgba(255, 107, 53, 0.2);
-    border: 1px solid #FF6B35;
-    color: #FF6B35;
-    padding: 10px 15px;
-    border-radius: 20px;
-    cursor: pointer;
-    font-size: 0.9rem;
-    transition: all 0.3s ease;
-    z-index: 1000;
-}
-
-.btn-login-toggle:hover {
-    background: rgba(255, 107, 53, 0.3);
-    transform: scale(1.05);
-}
-
-/* Sección auth */
-.auth-section {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: rgba(26, 26, 46, 0.95);
-    backdrop-filter: blur(10px);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    z-index: 999;
-}
-
-.auth-container {
-    background: rgba(255, 255, 255, 0.05);
-    border-radius: 16px;
-    padding: 30px;
-    width: 90%;
-    max-width: 400px;
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
-}
-
-.auth-container h2 {
-    color: #64ffda;
-    text-align: center;
-    margin-bottom: 25px;
-    font-size: 1.5rem;
-}
-
-.auth-form {
-    margin-bottom: 25px;
-}
-
-.auth-form h3 {
-    color: #e0e0e0;
-    margin-bottom: 20px;
-    font-size: 1.1rem;
-    text-align: center;
-}
-
-.auth-form input {
-    width: 100%;
-    padding: 15px;
-    margin-bottom: 15px;
-    background: rgba(255, 255, 255, 0.08);
-    border: 2px solid #233554;
-    border-radius: 10px;
-    color: #e0e0e0;
-    font-size: 1rem;
-    transition: all 0.3s ease;
-}
-
-.auth-form input:focus {
-    outline: none;
-    border-color: #64ffda;
-    box-shadow: 0 0 15px rgba(100, 255, 218, 0.2);
-}
-
-.auth-form input::placeholder {
-    color: #8892b0;
-}
-
-.btn-auth {
-    width: 100%;
-    padding: 15px;
-    background: linear-gradient(135deg, #64ffda 0%, #00b894 100%);
-    color: #1a1a2e;
-    border: none;
-    border-radius: 10px;
-    font-size: 1rem;
-    font-weight: bold;
-    cursor: pointer;
-    transition: all 0.3s ease;
-}
-
-.btn-auth:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 5px 15px rgba(100, 255, 218, 0.4);
-}
-
-.auth-switch {
-    text-align: center;
-}
-
-.auth-switch button {
-    background: none;
-    border: none;
-    color: #64ffda;
-    cursor: pointer;
-    text-decoration: underline;
-    margin: 5px;
-    font-size: 0.9rem;
-    transition: color 0.3s ease;
-}
-
-.auth-switch button:hover {
-    color: #FF6B35;
-}
-
-/* Ocultar/mostrar formularios */
-.auth-form {
-    display: none;
-}
-
-#loginForm {
-    display: block;
-}
-
-/* ===== FIX PARA MÓVIL - BOTÓN LOGIN ===== */
-@media (max-width: 768px) {
-    .btn-login-toggle {
-        position: relative;
-        top: auto;
-        right: auto;
-        margin: 10px auto;
-        display: block;
-        width: 90%;
-        text-align: center;
-    }
-    
-    header {
-        padding-top: 60px; /* Espacio para el botón */
-    }
-    
-    .auth-container {
-        width: 95%;
-        padding: 20px;
-        margin: 10px;
-    }
-
-    /* NUEVO: Responsive para selector de listas */
-    .lista-activa {
-        flex-direction: column;
-        gap: 10px;
-        text-align: center;
-    }
-
-    .modal-contenido {
-        padding: 20px;
-        margin: 10px;
-    }
-
-    .crear-lista {
-        flex-direction: column;
-    }
-}
-
-@media (max-width: 480px) {
-    .btn-login-toggle {
-        font-size: 0.8rem;
-        padding: 8px 12px;
-    }
-    
-    .auth-container h2 {
-        font-size: 1.3rem;
-    }
-    
-    .auth-form input {
-        padding: 12px;
-        font-size: 0.9rem;
-    }
-
-    /* NUEVO: Responsive para móviles pequeños */
-    .selector-listas {
-        padding: 10px;
-    }
-
-    #nombreListaActiva {
-        font-size: 1rem;
-    }
-
-    #btnGestionListas {
-        font-size: 0.8rem;
-        padding: 6px 10px;
-    }
-}
-
-/* ========================================= */
-/* ESTILOS PARA LOS ITEMS Y BOTONES - AGREGAR AL FINAL */
-/* ========================================= */
-
-/* Contenedor principal del item */
-.item {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 15px;
-    margin: 10px 0;
-    background: rgba(255, 255, 255, 0.08);
-    border-radius: 10px;
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    transition: all 0.3s ease;
-}
-
-.item:hover {
-    background: rgba(255, 255, 255, 0.12);
-    transform: translateX(5px);
-}
-
-/* Cuando el item está completado */
-.item.completado {
-    background: rgba(100, 255, 218, 0.1);
-    opacity: 0.7;
-}
-
-.item.completado .item-texto {
-    text-decoration: line-through;
-    color: #64ffda;
-}
-
-/* Texto del item */
-.item-texto {
-    flex: 1;
-    color: #e0e0e0;
-    font-size: 1rem;
-    margin-right: 15px;
-}
-
-/* Contenedor de botones */
-.item-botones {
-    display: flex;
-    gap: 8px;
-    align-items: center;
-}
-
-/* Botones de acción */
-.btn-completar, .btn-eliminar {
-    padding: 8px 12px;
-    border: none;
-    border-radius: 6px;
-    cursor: pointer;
-    font-size: 0.85rem;
-    font-weight: bold;
-    transition: all 0.3s ease;
-    min-width: 80px;
-}
-
-.btn-completar {
-    background: rgba(100, 255, 218, 0.2);
-    color: #64ffda;
-    border: 1px solid #64ffda;
-}
-
-.btn-completar:hover {
-    background: rgba(100, 255, 218, 0.3);
-    transform: scale(1.05);
-}
-
-.btn-eliminar {
-    background: rgba(255, 107, 53, 0.2);
-    color: #FF6B35;
-    border: 1px solid #FF6B35;
-}
-
-.btn-eliminar:hover {
-    background: rgba(255, 107, 53, 0.3);
-    transform: scale(1.05);
-}
-
-/* Estado de botón cuando está completado */
-.item.completado .btn-completar {
-    background: rgba(255, 193, 7, 0.2);
-    color: #FFC107;
-    border: 1px solid #FFC107;
-}
-
-/* Animación cuando se agrega un item */
-@keyframes slideIn {
-    from {
-        opacity: 0;
-        transform: translateY(-10px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-.item {
-    animation: slideIn 0.3s ease;
-}
-
-/* Responsive para móviles */
-@media (max-width: 480px) {
-    .item {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 10px;
-    }
-    
-    .item-botones {
-        width: 100%;
-        justify-content: flex-end;
-    }
-    
-    .btn-completar, .btn-eliminar {
-        min-width: 70px;
-        font-size: 0.8rem;
-        padding: 6px 10px;
-    }
-    
-    .item-texto {
-        margin-right: 0;
-        margin-bottom: 5px;
-    }
-}
-
-/* ========================================= */
-/* ICONOS MÁS PEQUEÑOS Y FORMATEO DE PESOS */
-/* ========================================= */
-
-/* Iconos más pequeños */
-.btn-completar, .btn-eliminar, .btn-agregar-costo {
-    padding: 4px 6px !important;
-    font-size: 0.7rem !important;
-    min-width: 30px !important;
-    height: 25px !important;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-/* Específicamente el botón de completar más compacto */
-.btn-completar {
-    font-size: 0.6rem !important;
-    min-width: 25px !important;
+.col-check {
+  width: 58px;
+  text-align: center !important;
 }
 
-/* Asegurar que los botones estén alineados */
-.item-botones {
-    display: flex;
-    gap: 5px;
-    align-items: center;
+.col-item {
+  text-align: left !important;
 }
 
-/* ========================================= */
-/* FORMATEO DE PESOS COLOMBIANOS */
-/* ========================================= */
-
-/* Función para formatear pesos (se usará en JavaScript) */
-.format-pesos {
-    font-family: 'Segoe UI', Arial, sans-serif;
-    font-weight: bold;
-}
-
-.costo-display {
-    background: rgba(255, 215, 0, 0.2);
-    color: #FFD700;
-    padding: 2px 6px;
-    border-radius: 8px;
-    font-size: 0.75rem;
-    border: 1px solid rgba(255, 215, 0, 0.3);
-    font-weight: bold;
+.col-precio {
+  width: 110px;
+  text-align: right !important;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 
-/* Total con formato de pesos */
-.item.total {
-    background: rgba(100, 255, 218, 0.15);
-    border: 2px solid #64ffda;
-    font-size: 1rem;
-    justify-content: center;
-    margin-top: 15px;
-    padding: 12px;
+.col-acciones {
+  width: 165px;
+  text-align: left !important;
+  white-space: nowrap;
 }
 
-.item.total strong {
-    color: #64ffda;
-    font-size: 1.1rem;
+.fila-hecha td.col-item {
+  text-decoration: line-through;
+  color: #94a3b8;
 }
-
-/* Mejorar el contenedor de botones para pantallas pequeñas */
-@media (max-width: 480px) {
-    .item-botones {
-        gap: 3px;
-    }
-    
-    .btn-completar, .btn-eliminar, .btn-agregar-costo {
-        padding: 3px 4px !important;
-        font-size: 0.65rem !important;
-        min-width: 25px !important;
-    }
-    
-    .costo-display {
-        font-size: 0.7rem;
-        padding: 1px 4px;
-    }
-}
-
-/* ========================================= */
-/* ESTILOS PARA ELIMINAR LISTAS */
-/* ========================================= */
 
-.lista-info {
-    flex: 1;
-    cursor: pointer;
-    padding: 5px;
+.acciones-grupo {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
 }
 
-.item-lista {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 10px;
+.btn-mini {
+  padding: 3px 7px;
+  font-size: 11px;
+  border-radius: 5px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  cursor: pointer;
 }
 
-.btn-eliminar-lista {
-    background: rgba(255, 107, 53, 0.2);
-    border: 1px solid #FF6B35;
-    color: #FF6B35;
-    padding: 6px 8px;
-    border-radius: 6px;
-    cursor: pointer;
-    font-size: 0.8rem;
-    transition: all 0.3s ease;
-    min-width: 30px;
-    height: 30px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+.btn-mini:hover {
+  background: #f1f5f9;
 }
 
-.btn-eliminar-lista:hover {
-    background: rgba(255, 107, 53, 0.3);
-    transform: scale(1.1);
+.btn-mini.eliminar {
+  color: #b91c1c;
+  border-color: #fecaca;
+  background: #fff5f5;
 }
 
-/* Efecto al pasar sobre la lista */
-.item-lista:hover .btn-eliminar-lista {
-    opacity: 1;
+.fila-agregar {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px;
+  align-items: center;
 }
 
-/* Responsive para móviles */
-@media (max-width: 480px) {
-    .btn-eliminar-lista {
-        padding: 4px 6px;
-        font-size: 0.7rem;
-        min-width: 25px;
-        height: 25px;
-    }
-    
-    .item-lista {
-        gap: 5px;
-    }
+.fila-agregar input {
+  padding: 8px 10px;
+  font-size: 13px;
+  border: 1px solid #3b6fd8;
+  border-radius: 4px;
 }
-/* ========================================= */
-/* FIX PARA MÓVIL - BOTÓN MI CUENTA */
-/* ========================================= */
-
-@media (max-width: 768px) {
-    /* Header y botón Mi Cuenta */
-    header {
-        padding-top: 50px !important; /* Espacio para el botón flotante */
-        position: relative;
-    }
-
-    .btn-login-toggle {
-        position: fixed !important;
-        top: 10px !important;
-        right: 10px !important;
-        z-index: 1001;
-        background: rgba(255, 107, 53, 0.9) !important;
-        backdrop-filter: blur(10px);
-        border: 1px solid #FF6B35;
-        padding: 8px 12px !important;
-        font-size: 0.8rem !important;
-        max-width: 120px;
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
-    }
-
-    /* Asegurar que el texto no se desborde */
-    .btn-login-toggle span {
-        display: inline-block;
-        max-width: 80px;
-        overflow: hidden;
-        text-overflow: ellipsis;
-        white-space: nowrap;
-    }
-
-    /* Modal de listas - Fix para móvil */
-    .modal-contenido {
-        width: 95% !important;
-        margin: 10px !important;
-        padding: 20px !important;
-        max-height: 85vh !important;
-    }
-
-    /* Selector de listas activas */
-    .lista-activa {
-        flex-direction: column;
-        gap: 10px;
-        text-align: center;
-        padding: 10px;
-    }
-
-    #nombreListaActiva {
-        font-size: 1.1rem !important;
-        margin-bottom: 5px;
-    }
-
-    #btnGestionListas {
-        width: 100%;
-        padding: 10px;
-        font-size: 0.9rem;
-    }
 
-    /* Items en móvil */
-    .item {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 10px;
-        padding: 12px !important;
-    }
-
-    .item-botones {
-        width: 100%;
-        justify-content: space-between;
-    }
-
-    /* Formularios de login mejorados */
-    .auth-container {
-        width: 95% !important;
-        margin: 10px !important;
-        padding: 20px !important;
-    }
-
-    .auth-form input {
-        font-size: 16px !important; /* Evita zoom en iOS */
-    }
+.btn-agregar {
+  padding: 8px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  border-radius: 6px;
+  border: 1px solid #1d70b8;
+  background: #1d70b8;
+  color: #ffffff;
+  cursor: pointer;
 }
-
-/* ========================================= */
-/* FIX PARA MÓVILES MUY PEQUEÑOS */
-/* ========================================= */
-
-@media (max-width: 480px) {
-    body {
-        padding: 10px !important;
-    }
-
-    .btn-login-toggle {
-        max-width: 100px;
-        font-size: 0.75rem !important;
-        padding: 6px 10px !important;
-    }
-
-    header h1 {
-        font-size: 1.8rem !important;
-    }
-
-    header p {
-        font-size: 1rem !important;
-    }
-
-    /* Modal de crear lista */
-    .crear-lista {
-        flex-direction: column;
-        gap: 10px;
-    }
-
-    #inputNuevaLista {
-        width: 100% !important;
-    }
-
-    #btnCrearLista {
-        width: 100%;
-    }
-
-    /* Botones de items más compactos */
-    .item-botones {
-        gap: 5px;
-    }
-
-    .btn-completar, .btn-eliminar, .btn-agregar-costo {
-        padding: 4px 6px !important;
-        font-size: 0.7rem !important;
-        min-width: 25px !important;
-    }
+.tabla-excel tbody tr.fila-hecha {
+  background: #86efac;
+  transition: background-color 0.2s ease;
 }
-
-/* ========================================= */
-/* FIX ESPECÍFICO PARA BOTÓN MI CUENTA */
-/* ========================================= */
 
-/* Asegurar que el botón siempre esté arriba */
-.btn-login-toggle {
-    position: fixed;
-    top: 15px;
-    right: 15px;
-    z-index: 1000;
-    background: rgba(255, 107, 53, 0.9);
-    backdrop-filter: blur(10px);
-    border: 1px solid #FF6B35;
-    color: white;
-    padding: 10px 15px;
-    border-radius: 20px;
-    font-size: 0.85rem;
-    max-width: 150px;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    transition: all 0.3s ease;
+.tabla-excel tbody tr.fila-hecha td {
+  border-color: #bbf7d0;
 }
 
-.btn-login-toggle:hover {
-    background: rgba(255, 107, 53, 1);
-    transform: scale(1.05);
+.tabla-excel tbody tr.fila-hecha td.col-item {
+  color: #166534;
+  text-decoration: line-through;
 }
 
-/* Header con espacio para el botón */
-header {
-    position: relative;
-    margin-top: 10px;
+.tabla-excel tbody tr.fila-hecha td.col-precio {
+  color: #15803d;
+  font-weight: 600;
 }

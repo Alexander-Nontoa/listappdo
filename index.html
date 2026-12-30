@@ -1,132 +1,52 @@
 <!DOCTYPE html>
 <html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Listappdo - Tus listas inteligentes</title>
-    <link rel="stylesheet" href="styles.css?v=3.0">
-</head>
-<body>
-    <!-- HEADER DENTRO del body -->
-    <header>
-        <h1>📱 Listappdo ✅</h1>
-        <p>Tu asistente para compras inteligentes</p>
-    </header>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Listappdo</title>
+    <link rel="stylesheet" href="styles.css?v=3" />
+  </head>
+  <body>
+    <main class="card">
+      <h1>Listappdo</h1>
+      <p class="subtitulo">Tus listas más seguras en tu propio Drive</p>
 
-    <!-- ========================================= -->
-    <!-- NUEVO: SELECTOR DE LISTAS COLABORATIVAS -->
-    <!-- ========================================= -->
-    <section class="selector-listas">
-        <div class="lista-activa">
-            <h3 id="nombreListaActiva">Lista Principal</h3>
-            <button id="btnGestionListas">📋 Gestionar Listas</button>
+      <button id="btn-google" type="button">Iniciar sesión con Google</button>
+
+      <p id="estado-auth" aria-live="polite"></p>
+      <p id="mensaje-bienvenida"></p>
+
+      <section id="panel-listas" hidden>
+        <div class="barra-estado">
+          <span id="estado-guardado" aria-live="polite">Listo</span>
+          <span id="total-estimado">Total: $0</span>
         </div>
-    </section>
 
-    <!-- ========================================= -->
-    <!-- NUEVO: MODAL GESTIÓN DE LISTAS -->
-    <!-- ========================================= -->
-    <div class="modal-listas" id="modalListas">
-        <div class="modal-contenido">
-            <h3>📚 Mis Listas</h3>
-            
-            <!-- Lista de listas existentes -->
-            <div class="lista-listas" id="listaDeListas">
-                <!-- Aquí se cargarán las listas dinámicamente -->
-            </div>
-            
-            <!-- Crear nueva lista -->
-            <div class="crear-lista">
-                <input type="text" id="inputNuevaLista" placeholder="Nombre de la nueva lista">
-                <button id="btnCrearLista">➕ Crear Lista</button>
-            </div>
-            
-            <button class="btn-cerrar-modal" id="btnCerrarModal">Cerrar</button>
-        </div>
-    </div>
+        <table class="tabla-excel">
+          <thead>
+            <tr>
+              <th class="col-check">Check</th>
+              <th class="col-item">item</th>
+              <th class="col-precio">precio</th>
+              <th class="col-acciones">acciones</th>
+            </tr>
+          </thead>
+          <tbody id="lista-items"></tbody>
+        </table>
 
-    <main>
-        <section class="agregar-item">
-		
-            <!-- Sección Login/Registro -->
-            <section class="auth-section" id="authSection" style="display: none;">
-                <div class="auth-container">
-                    <h2>👋 Únete a Listappdo</h2>
-                    
-                    <!-- Formulario Login -->
-                    <form class="auth-form" id="loginForm">
-                        <h3>¡Bienvenido de vuelta!</h3>
-                        <input type="email" id="loginEmail" placeholder="📧 Tu email" required>
-                        <input type="password" id="loginPassword" placeholder="🔒 Tu contraseña" required>
-                        <button type="submit" class="btn-auth">🚀 Iniciar Sesión</button>
-                    </form>
-
-                    <!-- Formulario Registro -->
-                    <form class="auth-form" id="registerForm">
-                        <h3>¿Nuevo por aquí?</h3>
-                        <input type="text" id="registerName" placeholder="👤 Tu nombre" required>
-                        <input type="email" id="registerEmail" placeholder="📧 Tu email" required>
-                        <input type="password" id="registerPassword" placeholder="🔒 Crea una contraseña" required>
-                        <button type="submit" class="btn-auth">🎉 Crear Cuenta</button>
-                    </form>
-
-                    <div class="auth-switch">
-                        <button id="switchToRegister">¿No tienes cuenta? Regístrate</button>
-                        <button id="switchToLogin">¿Olvidaste tu contraseña? Recuperémosla</button>
-                    </div>
-                </div>
-            </section>
-
-            <!-- Botón para mostrar login -->
-            <button class="btn-login-toggle" id="btnShowAuth">👤 Mi Cuenta</button>
-		
-            <input type="text" id="nuevoItem" placeholder="Ej: Leche, pan, huevos..." aria-label="Agregar nuevo item">
-            <button id="btnAgregar">➕ Agregar</button>
-        </section>
-        
-        <section class="lista-items">
-            <h2>Mi Lista de Compras</h2>
-            <ul id="listaContainer">
-                <!-- Aquí JavaScript agregará los items dinámicamente -->
-                <li class="item">🎯 Tu lista aparecerá aquí</li>
-            </ul>
-        </section>
+        <form id="form-item" class="fila-agregar">
+          <input
+            id="input-item"
+            type="text"
+            placeholder="Agregar ítem (descripción)..."
+            required
+          />
+          <button type="submit" class="btn-agregar">Agregar</button>
+        </form>
+      </section>
     </main>
 
-    <!-- Agregamos un footer básico -->
-    <footer>
-        <p>Hecho con 💚 por un bebé programador</p>
-    </footer>
-
-    <!-- ========================================= -->
-    <!-- FIREBASE PRIMERO (MOVIDO ARRIBA DE script.js) -->
-    <!-- ========================================= -->
-    <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-app-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-firestore-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-auth-compat.js"></script>
-
-    <script>
-        // Tu configuración de Firebase
-        const firebaseConfig = {
-            apiKey: "AIzaSyC9wFpQgo7RRICt-BNNQX_-4GQTrJSh9Hs",
-            authDomain: "listappdo-colab.firebaseapp.com",
-            projectId: "listappdo-colab",
-            storageBucket: "listappdo-colab.firebasestorage.app",
-            messagingSenderId: "189569356599",
-            appId: "1:189569356599:web:208e29132a865b46f880b2"
-        };
-
-        // Inicializar Firebase
-        firebase.initializeApp(firebaseConfig);
-        
-        // Inicializar servicios (globales)
-                
-        console.log("¡Firebase conectado! 🎉");
-    </script>
-
-    <!-- ========================================= -->
-    <!-- TU SCRIPT.JS AHORA CARGA DESPUÉS DE FIREBASE -->
-    <!-- ========================================= -->
-    <script src="script.js"></script>
-</body>
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+    <script type="module" src="app.js?v=3"></script>
+  </body>
 </html>
